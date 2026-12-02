@@ -11,6 +11,8 @@ namespace AdventOfCode.Solvers
             {
                 case 1:
                     return new Day1();
+                case 2:
+                    return new Day2();
                 default:
                     throw new InvalidDataException("Invalid day provided.");
             }

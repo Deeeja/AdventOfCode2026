@@ -34,10 +34,18 @@ internal class Program
         string szPath = Path.Combine(AppContext.BaseDirectory, "Input", $"Day{sDay}", $"input{sPart}.txt");
         string[] aszText = File.ReadAllLines(szPath);
         string szAnswer;
-        if (sPart == 1)
-            szAnswer = oSolver.SolveP1(aszText);
-        else
-            szAnswer = oSolver.SolveP2(aszText);
-        Console.WriteLine("Answer: " + szAnswer);
+        try
+        {
+            if (sPart == 1)
+                szAnswer = oSolver.SolveP1(aszText);
+            else
+                szAnswer = oSolver.SolveP2(aszText);
+            Console.WriteLine("Answer: " + szAnswer);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine(ex.Message);
+            return;
+        }
     }
 }
