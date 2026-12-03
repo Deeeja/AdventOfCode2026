@@ -50,7 +50,7 @@ namespace AdventOfCode.Solvers.Implementation
             List<KeyValuePair<long, int>> colAnswer = counts.OrderByDescending(c => c.Value).ToList();
             if (colAnswer.Count < 3)
             {
-                Console.WriteLine("INVALID INPUT");
+                throw new InvalidDataException("Invalid input.");
                 return 0;
             }
             return colAnswer[0].Key * colAnswer[1].Key * colAnswer[2].Key;
@@ -71,7 +71,7 @@ namespace AdventOfCode.Solvers.Implementation
             List<KeyValuePair<long, int>> colAnswer = counts.OrderBy(c => c.Value).ToList();
             if (colAnswer.Count < 3)
             {
-                Console.WriteLine("INVALID INPUT");
+                throw new InvalidDataException("Invalid input.");
                 return 0;
             }
             return colAnswer[0].Key * colAnswer[1].Key * colAnswer[2].Key;
