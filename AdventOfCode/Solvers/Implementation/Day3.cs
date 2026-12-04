@@ -20,6 +20,17 @@ namespace AdventOfCode.Solvers.Implementation
             return SolveP2I(input);
         }
 
+        private string SolveP1I(string[] input)
+        {
+            char[,] acGrid = ParseInput(input);
+            return CountTotalSquares(acGrid, false).ToString();
+        }
+        private string SolveP2I(string[] input)
+        {
+            char[,] acGrid = ParseInput(input);
+            return CountTotalSquares(acGrid, true).ToString();
+        }
+
         private char[,] ParseInput(string[] input)
         {
             int iRows = input.Length;
@@ -78,6 +89,7 @@ namespace AdventOfCode.Solvers.Implementation
             int iCount = 0;
             for (int iCol = startingCol + 1; iCol < colCount; iCol++)
             {
+                // bottom left corner
                 if (grid[startingRow + rowsTraveled, iCol] != TREE) continue;
                 int iColsTraveled = iCol - startingCol;
                 if (startingRow - iColsTraveled < 0 ||
@@ -85,23 +97,16 @@ namespace AdventOfCode.Solvers.Implementation
                     startingCol + rowsTraveled >= colCount ||
                     startingCol + iColsTraveled + rowsTraveled >= colCount)
                     break;
+
+                // top right corner
                 if (grid[startingRow - iColsTraveled, startingCol + rowsTraveled] != TREE) continue;
+
+                // bottom left corner
                 if (grid[startingRow + rowsTraveled - iColsTraveled, startingCol + iColsTraveled + rowsTraveled] != TREE) continue;
                 iCount++;
 
             }
             return iCount;
-        }
-
-        private string SolveP1I(string[] input)
-        {
-            char[,] acGrid = ParseInput(input);
-            return CountTotalSquares(acGrid, false).ToString();
-        }
-        private string SolveP2I(string[] input)
-        {
-            char[,] acGrid = ParseInput(input);
-            return CountTotalSquares(acGrid, true).ToString();
         }
     }
 }
