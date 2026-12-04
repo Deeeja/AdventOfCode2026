@@ -33,7 +33,9 @@ internal class Program
         }
 
         string szPath = Path.Combine(AppContext.BaseDirectory, "Input", $"Day{sDay}.txt");
-        string[] aszText = File.ReadAllLines(szPath);
+        string[] aszText = File.ReadAllLines(szPath)
+                            .Select(line => line.Trim())
+                            .ToArray();
         string szAnswer;
         long lStartTime;
         TimeSpan oElapsed;
