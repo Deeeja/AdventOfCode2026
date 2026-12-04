@@ -1,6 +1,7 @@
 ﻿using AdventOfCode.Solvers.Interface;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -44,7 +45,7 @@ namespace AdventOfCode.Solvers.Implementation
             // count - 1 because this solve only cares about top left corner of squares, which bottom row and rightmost column cannot be
             for (int iRow = 0; iRow < iRowCount - 1; iRow++)
             {
-                for (int iCol = 0;iCol < iColCount - 1; iCol++)
+                for (int iCol = 0; iCol < iColCount - 1; iCol++)
                 {
                     iCount += CountSquaresForSingleCorner(grid, iRowCount, iColCount, iRow, iCol, countRotational);
                 }
@@ -67,29 +68,27 @@ namespace AdventOfCode.Solvers.Implementation
                     iSquareCount++;
                 }
                 if (countRotational)
-                    iSquareCount += CountRotationalSquares(grid, colCount, rowIndex, colIndex, iRow - rowIndex);
+                    iSquareCount += CountRotationalSquares(grid, rowCount, colCount, rowIndex, colIndex, iRow - rowIndex);
             }
             return iSquareCount;
         }
 
-        private int CountRotationalSquares(char[,] grid, int colCount, int startingRow, int startingCol, int rowsTraveled)
+        private int CountRotationalSquares(char[,] grid, int rowCount, int colCount, int startingRow, int startingCol, int rowsTraveled)
         {
             int iCount = 0;
             for (int iCol = startingCol + 1; iCol < colCount; iCol++)
             {
                 if (grid[startingRow + rowsTraveled, iCol] != TREE) continue;
                 int iColsTraveled = iCol - startingCol;
-                try
-                {
-                    if (grid[startingRow-iColsTraveled, startingCol+rowsTraveled] != TREE) continue;
-                    if (grid[startingRow+rowsTraveled-iColsTraveled, startingCol+iColsTraveled+rowsTraveled] != TREE) continue;
-                    iCount++;
-                }
-                catch (IndexOutOfRangeException)
-                {
-                    // I could do some math to avoid this scenario but this is easier haha
-                    return iCount;
-                }
+                if (startingRow - iColsTraveled < 0 ||
+                    startingRow + rowsTraveled - iColsTraveled < 0 ||
+                    startingCol + rowsTraveled >= colCount ||
+                    startingCol + iColsTraveled + rowsTraveled >= colCount)
+                    break;
+                if (grid[startingRow - iColsTraveled, startingCol + rowsTraveled] != TREE) continue;
+                if (grid[startingRow + rowsTraveled - iColsTraveled, startingCol + iColsTraveled + rowsTraveled] != TREE) continue;
+                iCount++;
+
             }
             return iCount;
         }

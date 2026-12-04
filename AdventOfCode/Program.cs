@@ -1,5 +1,6 @@
 ﻿using AdventOfCode.Solvers;
 using AdventOfCode.Solvers.Interface;
+using System.Diagnostics;
 
 internal class Program
 {
@@ -31,15 +32,25 @@ internal class Program
             return;
         }
 
-        string szPath = Path.Combine(AppContext.BaseDirectory, "Input", $"Day{sDay}", $"input{sPart}.txt");
+        string szPath = Path.Combine(AppContext.BaseDirectory, "Input", $"Day{sDay}.txt");
         string[] aszText = File.ReadAllLines(szPath);
         string szAnswer;
+        long lStartTime;
+        TimeSpan oElapsed;
         try
         {
             if (sPart == 1)
+            {
+                lStartTime = Stopwatch.GetTimestamp();
                 szAnswer = oSolver.SolveP1(aszText);
+                oElapsed = Stopwatch.GetElapsedTime(lStartTime);
+            }
             else
+            {
+                lStartTime = Stopwatch.GetTimestamp();
                 szAnswer = oSolver.SolveP2(aszText);
+                oElapsed = Stopwatch.GetElapsedTime(lStartTime);
+            }
             Console.WriteLine("Answer: " + szAnswer);
         }
         catch (Exception ex)
@@ -47,5 +58,7 @@ internal class Program
             Console.WriteLine(ex.Message);
             return;
         }
+        
+        Console.WriteLine($"Execution time: {oElapsed.TotalMilliseconds} ms");
     }
 }
