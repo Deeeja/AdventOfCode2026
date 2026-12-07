@@ -60,7 +60,7 @@ namespace AdventOfCode.Solvers.Implementation
             {
                 GetAllPossibleValues(oButton, 0, colButtons, colPossibleValues);
             }
-            return colPossibleValues.Distinct().Sum().ToString();
+            return colPossibleValues.Sum().ToString();
         }
 
         private void GetAllPossibleValues(Button pressedButton, int microwaveText, List<Button> buttons, List<int> possibleValues)

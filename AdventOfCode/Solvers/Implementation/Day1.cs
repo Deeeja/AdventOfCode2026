@@ -51,7 +51,6 @@ namespace AdventOfCode.Solvers.Implementation
             if (colAnswer.Count < 3)
             {
                 throw new InvalidDataException("Invalid input.");
-                return 0;
             }
             return colAnswer[0].Key * colAnswer[1].Key * colAnswer[2].Key;
         }
@@ -72,7 +71,6 @@ namespace AdventOfCode.Solvers.Implementation
             if (colAnswer.Count < 3)
             {
                 throw new InvalidDataException("Invalid input.");
-                return 0;
             }
             return colAnswer[0].Key * colAnswer[1].Key * colAnswer[2].Key;
         }
